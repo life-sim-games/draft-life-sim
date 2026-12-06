@@ -1723,13 +1723,17 @@ function resumeGame(){
 }
 
 /* ============ SNS共有 ============ */
+var GAME_URL = 'https://life-sim-games.github.io/draft-life-sim/';
 function shareBlock(text){
+  var full = text + '\n' + GAME_URL;
   var enc = encodeURIComponent(text);
+  var encFull = encodeURIComponent(full);
+  var escFull = full.replace(/'/g,"\\'").replace(/\n/g,'\\n');
   return '<div class="card"><h3 style="margin:4px 0 8px;">結果を共有する</h3>'
-    + '<button class="btn small" onclick="doShare(\''+ text.replace(/'/g,"\\'") +'\')">共有シートを開く</button>'
-    + '<div class="flex"><button class="btn small sub" onclick="window.open(\'https://twitter.com/intent/tweet?text='+enc+'\',\'_blank\')">Xで投稿</button>'
-    + '<button class="btn small sub" onclick="window.open(\'https://social-plugins.line.me/lineit/share?text='+enc+'\',\'_blank\')">LINEで送る</button></div>'
-    + '<button class="btn small ghost" onclick="copyShare(this,\''+ text.replace(/'/g,"\\'") +'\')">テキストをコピー</button>'
+    + '<button class="btn small" onclick="doShare(\''+ escFull +'\')">共有シートを開く</button>'
+    + '<div class="flex"><button class="btn small sub" onclick="window.open(\'https://twitter.com/intent/tweet?text='+enc+'&url='+encodeURIComponent(GAME_URL)+'\',\'_blank\')">Xで投稿</button>'
+    + '<button class="btn small sub" onclick="window.open(\'https://social-plugins.line.me/lineit/share?text='+encFull+'\',\'_blank\')">LINEで送る</button></div>'
+    + '<button class="btn small ghost" onclick="copyShare(this,\''+ escFull +'\')">テキストをコピー</button>'
     + '<a class="btn small sub" href="https://life-sim-games.github.io/" target="_blank" rel="noopener" style="text-decoration:none;">🎮 他のゲームも遊ぶ</a></div>';
 }
 function doShare(text){
